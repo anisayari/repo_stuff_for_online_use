@@ -1,10 +1,20 @@
 # Online assets
 
 Verify the 13 original files locally with `python assets.py` (Python 3.8+,
-standard library only). It checks SHA-256, CSV dimensions, ZIP member checksums
+standard library only). It checks the SHA-256 digest of each required file,
+CSV dimensions, PNG header checksums and dimensions, ZIP member checksums
 for paired images and matching JPEG names. Run `python -m unittest -v` for the
 reader tests. On Linux, `sha256sum -c SHA256SUMS` checks the original files
 independently.
+
+The verifier requires one entry per original file. It rejects missing,
+duplicate or unrecognized names and symbolic links. Keep a trusted copy of
+`SHA256SUMS` when comparing downloads. A matching manifest cannot attest to
+the origin of files if both the manifest and assets have been replaced.
+
+Validation streams large ZIP members in 64 KiB blocks and checks their CRC
+through the final byte. It does not decode pixels. The iterator below returns
+both JPEGs as complete byte strings for callers that need the image data.
 
 ## Paired images
 
